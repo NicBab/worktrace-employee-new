@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLoginMutation } from "@/store/api/authApi";
 import { Button } from "@/components/ui/Button";
 import { AuthField } from "./AuthField";
+import { GoogleLoginButton } from "./GoogleLoginButton";
 
 const googleErrors: Record<string, string> = {
   portal_access: "Your account does not have access to this portal. Use the appropriate Worktrace portal or contact your administrator.",
@@ -67,6 +68,10 @@ export function LoginForm({ googleError }: { googleError?: string | undefined })
       <Button type="submit" disabled={isLoading} className="h-12 w-full">
         {isLoading ? "Signing in…" : "Sign in"}
       </Button>
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+      </div>
+      <GoogleLoginButton disabled={isLoading} />
     </form>
   );
 }
