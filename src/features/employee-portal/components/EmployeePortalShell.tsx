@@ -25,6 +25,7 @@ const navigation = [
   { label: "Expenses", href: "/employee/expenses", icon: Wallet },
   { label: "Tools", href: "/employee/tools", icon: Wrench },
   { label: "Time & Pay", href: "/employee/pay", icon: Clock },
+  { label: "Field Workspace", href: "/mobile", icon: HardHat },
 ];
 export function EmployeePortalShell({
   session,

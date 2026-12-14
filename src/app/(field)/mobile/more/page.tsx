@@ -1,0 +1,2 @@
+import { MobileFieldPage } from "@/features/employee-portal/components/MobileFieldPage";
+export default function Page() { return <MobileFieldPage title="More" sections={[]} links={[{"label": "Employee portal", "href": "/employee"}, {"label": "Expenses", "href": "/employee/expenses"}, {"label": "Tools", "href": "/employee/tools"}, {"label": "Time & Pay", "href": "/employee/pay"}, {"label": "Sync Center", "href": "/mobile/sync"}, {"label": "Offline Storage", "href": "/mobile/storage"}]} />; }
