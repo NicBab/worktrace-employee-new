@@ -1,6 +1,10 @@
-import { AuthShell } from "@/features/auth/components/AuthShell";
-import { LoginForm } from "@/features/auth/components/LoginForm";
-export default async function Page({ searchParams }: { searchParams: Promise<{ googleError?: string | string[] }> }) {
- const { googleError } = await searchParams;
- return <AuthShell title="Welcome back" subtitle="Sign in to your employee portal" footer="New employees must use the invitation sent by their administrator."><LoginForm googleError={typeof googleError === "string" ? googleError : undefined} /></AuthShell>;
+import { redirect } from "next/navigation";
+
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ googleError?: string | string[] }>;
+}) {
+  const { googleError } = await searchParams;
+  const url = new URL("/login", process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001");
+  if (typeof googleError === "string") url.searchParams.set("googleError", googleError);
+  redirect(url.toString());
 }
