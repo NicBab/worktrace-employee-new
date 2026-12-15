@@ -1,2 +1,2 @@
-import { EmployeeWorkspace } from "@/features/employee-portal/components/EmployeeWorkspace";
-export default function Page() { return <EmployeeWorkspace title="My Reports" views={[{"label": "Daily Labor Reports", "columns": ["Report", "Job", "Work date", "Hours", "Status"], "action": "New labor report"}, {"label": "Safety Reports", "columns": ["Report", "Job", "Work date", "Risk", "Status"], "action": "New safety report"}]} metrics={[]} />; }
+import { EmployeeReports } from "@/features/employee-portal/components/EmployeeReports";
+export default function Page() { return <EmployeeReports />; }
