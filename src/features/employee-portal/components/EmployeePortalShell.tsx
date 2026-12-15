@@ -1,4 +1,5 @@
 "use client";
+import { PortalLocationScope, PortalLocationSelector, PortalLocationContent } from "@/features/locations/PortalLocationScope";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -58,6 +59,7 @@ export function EmployeePortalShell({
   }
   if (!member) return <main className="p-8">Employee portal access required. <Link href="/login">Return to sign in</Link></main>;
   return (
+    <PortalLocationScope scope={{ organizationId: member.organizationId, userId: session.user.id }}>
     <div className="min-h-dvh bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-sidebar/95 backdrop-blur">
         <div className="flex h-14 w-full items-center gap-3 px-4 lg:px-6">
@@ -90,6 +92,7 @@ export function EmployeePortalShell({
             </button>
           </div>
         </div>
+        <PortalLocationSelector />
       </header>
       {logoutError && <p role="alert" className="p-3 text-destructive">Unable to sign out. Try again.</p>}
       {menuOpen && (
@@ -151,8 +154,9 @@ export function EmployeePortalShell({
             ))}
           </div>
         </nav>
-        <main className="min-w-0 wt-animate-in">{children}</main>
+        <main className="min-w-0 wt-animate-in"><PortalLocationContent>{children}</PortalLocationContent></main>
       </div>
     </div>
+    </PortalLocationScope>
   );
 }
