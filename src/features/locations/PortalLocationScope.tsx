@@ -1,4 +1,6 @@
 "use client";
+import { PortalDropdown, PortalOption } from "./PortalMenus";
+import { RefreshCw } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { usePortalLocationContextQuery, type PortalLocation } from "@/store/api/locationContextApi";
 type Scope = { organizationId: string; customerId?: string; userId: string };
@@ -19,13 +21,9 @@ function Scoped({ scope, children }: { scope: Scope; children: ReactNode }) {
 }
 export function PortalLocationSelector() {
   const { locations, locationId, ready, error, select, refresh } = usePortalLocation();
-  return <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-2 text-xs">
-    <label htmlFor="portal-location" className="text-muted-foreground">Location</label>
-    <select id="portal-location" className="min-w-0 max-w-full rounded-md border border-border bg-background px-2 py-1 text-foreground" disabled={!ready || !locations.length} value={locationId ?? ""} onChange={e => select(e.target.value)}>
-      {!locationId && <option value="">{error ? "Unavailable" : ready ? "No authorized locations" : "Loading locations…"}</option>}
-      {locations.map(l => <option key={l.id} value={l.id}>{l.name} ({l.code})</option>)}
-    </select>
-    <button type="button" onClick={refresh} className="text-primary">Refresh</button>
+  const active = locations.find(l => l.id === locationId);
+  return <div className="flex items-center gap-2 border-t border-border px-4 py-1.5">
+    <PortalDropdown kind="location" heading="Your locations" label={active?.name ?? (error ? "Unavailable" : ready ? "No authorized locations" : "Loading locations…")} subtitle={active?.code ?? "Location"}>{close => <><div className="max-h-72 overflow-y-auto p-2">{locations.map(l => <PortalOption key={l.id} kind="location" label={l.name} subtitle={l.code} selected={l.id===locationId} onClick={()=>{select(l.id);close()}}/>)}</div><div className="border-t border-border p-2"><button type="button" onClick={refresh} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-accent"><RefreshCw className="size-4"/>Refresh locations</button></div></>}</PortalDropdown>
   </div>;
 }
 export function PortalLocationContent({ children }: { children: ReactNode }) {

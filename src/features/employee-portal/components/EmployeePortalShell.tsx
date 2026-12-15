@@ -87,6 +87,7 @@ export function EmployeePortalShell({
             <span className="hidden text-xs text-muted-foreground sm:inline">
               {session.user.firstName} {session.user.lastName}
             </span>
+            <a href="/account/security" className="text-xs text-muted-foreground hover:text-foreground">Security</a>
             <button type="button" disabled={isLoading} onClick={signOut} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
               <LogOut className="size-3.5" /> Sign out
             </button>

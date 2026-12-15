@@ -1,21 +1,8 @@
-import { AuthShell } from "@/features/auth/components/AuthShell";
-import { AcceptInvitationForm } from "@/features/auth/components/AcceptInvitationForm";
+import { redirect } from "next/navigation";
 export const metadata = { referrer: "no-referrer" };
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ token?: string }>;
-}) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token } = await searchParams;
-  return (
-    <AuthShell
-      title="Accept employee invitation"
-      subtitle="Join your Worktrace team securely."
-    >
-      <AcceptInvitationForm
-        kind="employee"
-        token={typeof token === "string" ? token : ""}
-      />
-    </AuthShell>
-  );
+  const url = new URL("/accept-employee-invitation", process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001");
+  if (typeof token === "string") url.searchParams.set("token", token);
+  redirect(url.toString());
 }

@@ -1,25 +1,39 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useLoginMutation } from "@/store/api/authApi";
+import { mfaLogin } from "../api/mfa";
+import { useMfaRequest } from "../api/useMfaRequest";
+import { MfaForm } from "./MfaForm";
+import type { MfaPurpose } from "../auth.types";
 import { Button } from "@/components/ui/Button";
 import { AuthField } from "./AuthField";
 import { GoogleLoginButton } from "./GoogleLoginButton";
-
 const googleErrors: Record<string, string> = {
-  portal_access: "Your account does not have access to this portal. Use the appropriate Worktrace portal or contact your administrator.",
+  portal_access:
+    "Your account does not have an authorized workspace. Contact your administrator.",
   cancelled: "Google sign-in was cancelled. You can try again.",
-  unavailable: "Google sign-in is currently unavailable. Use your email and password or try again later.",
-  identity_conflict: "This Google account cannot be linked. Sign in with your email and password or contact support.",
-  authentication_failed: "Unable to sign in with Google. Try again or use your email and password.",
+  unavailable:
+    "Google sign-in is currently unavailable. Use your email and password or try again later.",
+  identity_conflict:
+    "This Google account cannot be linked. Sign in with your email and password or contact support.",
+  authentication_failed:
+    "Unable to sign in with Google. Try again or use your email and password.",
 };
-export function LoginForm({ googleError }: { googleError?: string | undefined }) {
+export function LoginForm({
+  googleError, initialMfa,
+}: {
+  googleError?: string | undefined;
+  initialMfa?: MfaPurpose | undefined;
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(googleError && Object.hasOwn(googleErrors, googleError) ? googleErrors[googleError] ?? "" : "");
-  const [login, { isLoading }] = useLoginMutation();
-  const router = useRouter();
+  const [error, setError] = useState(
+    googleError && Object.hasOwn(googleErrors, googleError)
+      ? (googleErrors[googleError] ?? "")
+      : "",
+  );
+  const [login, { isLoading }] = useMfaRequest(mfaLogin);
+  const [purpose, setPurpose] = useState<MfaPurpose | undefined>(initialMfa);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -28,15 +42,17 @@ export function LoginForm({ googleError }: { googleError?: string | undefined })
         email,
         password,
         portal: "employee",
-      }).unwrap();
-      if (result.portal === "employee") router.replace("/employee");
-      else window.location.assign(result.redirectUrl);
+      });
+      setPassword("");
+      if ("mfaRequired" in result) setPurpose(result.purpose);
+      else window.location.replace(result.redirectUrl);
     } catch {
       setError(
         "Unable to sign in. Check your credentials and server connection.",
       );
     }
   }
+  if (purpose) return <MfaForm purpose={purpose} />;
   return (
     <form onSubmit={submit} className="space-y-4">
       {error && (
@@ -58,7 +74,14 @@ export function LoginForm({ googleError }: { googleError?: string | undefined })
           onChange={(e) => setEmail(e.target.value)}
         />
       </label>
-      <AuthField label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+      <AuthField
+        label="Password"
+        type="password"
+        autoComplete="current-password"
+        required
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
       <Link
         href="/forgot-password"
         className="block text-right text-sm text-primary"
@@ -69,7 +92,8 @@ export function LoginForm({ googleError }: { googleError?: string | undefined })
         {isLoading ? "Signing in…" : "Sign in"}
       </Button>
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+        <span className="h-px flex-1 bg-border" /> or{" "}
+        <span className="h-px flex-1 bg-border" />
       </div>
       <GoogleLoginButton disabled={isLoading} />
     </form>
