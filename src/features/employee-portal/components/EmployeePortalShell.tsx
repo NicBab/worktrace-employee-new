@@ -11,10 +11,18 @@ import {
   Wrench,
   Clock,
   LogOut,
+  ChevronDown,
+  ShieldCheck,
+  Settings,
+  Building2,
+  ChevronsUpDown,
+  Check,
+
+
   Menu,
   X,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLogoutMutation } from "@/store/api/authApi";
 import { useAppDispatch } from "@/store/hooks";
 import { baseApi } from "@/store/api/baseApi";
@@ -37,6 +45,35 @@ export function EmployeePortalShell({
 }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [workspaceOpen, setWorkspaceOpen] = useState(false);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const outside = (e: PointerEvent) => { if (!workspaceRef.current?.contains(e.target as Node)) setWorkspaceOpen(false); };
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setWorkspaceOpen(false); };
+    document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, []);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const outside = (event: PointerEvent) => {
+      if (!userMenuRef.current?.contains(event.target as Node)) setUserMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setUserMenuOpen(false);
+        userMenuRef.current?.querySelector("button")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [userMenuOpen]);
+
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: KeyboardEvent) => {
@@ -62,7 +99,7 @@ export function EmployeePortalShell({
     <PortalLocationScope scope={{ organizationId: member.organizationId, userId: session.user.id }}>
     <div className="min-h-dvh bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-sidebar/95 backdrop-blur">
-        <div className="flex h-14 w-full items-center gap-3 px-4 lg:px-6">
+        <div className="flex min-h-14 w-full flex-wrap items-center gap-3 px-4 py-2 lg:px-6">
           <button
             type="button"
             aria-label="Toggle navigation"
@@ -83,17 +120,23 @@ export function EmployeePortalShell({
               Employee Portal · {member.organization.name}
             </p>
           </div>
+          <div className="flex min-w-0 items-center gap-2 order-last w-full px-0 py-1 md:order-none md:w-auto">
+          <div ref={workspaceRef} className="relative min-w-0"><button type="button" aria-label="Organization" aria-expanded={workspaceOpen} onClick={() => setWorkspaceOpen(v => !v)} className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-accent"><span className="grid size-8 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Building2 className="size-4" /></span><span className="min-w-0"><span className="block max-w-32 truncate text-sm font-medium">{member.organization.name}</span><span className="block text-xs text-muted-foreground">Organization</span></span><ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" /></button>{workspaceOpen && <div className="absolute left-0 top-full z-50 mt-2 w-60 max-w-[85vw] rounded-xl border border-border bg-popover p-2 text-sm shadow-xl"><div className="flex items-center gap-2 p-2"><span className="flex-1 truncate">{member.organization.name}</span><Check className="size-4 text-primary" /></div></div>}</div><span className="h-8 border-l border-border"/><PortalLocationSelector /></div>
           <div className="ml-auto flex items-center gap-2">
-            <span className="hidden text-xs text-muted-foreground sm:inline">
-              {session.user.firstName} {session.user.lastName}
-            </span>
-            <a href="/account/security" className="text-xs text-muted-foreground hover:text-foreground">Security</a>
-            <button type="button" disabled={isLoading} onClick={signOut} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
-              <LogOut className="size-3.5" /> Sign out
+            <div ref={userMenuRef} className="relative shrink-0">
+            <button type="button" aria-label="User menu" aria-expanded={userMenuOpen} onClick={() => setUserMenuOpen(v => !v)} className="flex items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-accent">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary/10 text-primary text-xs uppercase">{session.user.firstName?.[0]}{session.user.lastName?.[0]}</span>
+              <span className="hidden sm:block"><span className="block max-w-36 truncate text-sm font-medium">{session.user.firstName} {session.user.lastName}</span><span className="block text-xs capitalize text-muted-foreground">{member.role.toLowerCase().replace(/_/g, " ")}</span></span>
+              <ChevronDown className="size-4 text-muted-foreground" />
             </button>
+            {userMenuOpen && <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[85vw] rounded-xl border border-border bg-popover text-popover-foreground shadow-xl">
+              <div className="flex items-center gap-3 border-b border-border p-4"><span className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary/10 text-primary text-xs uppercase">{session.user.firstName?.[0]}{session.user.lastName?.[0]}</span><div className="min-w-0"><p className="truncate text-sm font-medium">{session.user.firstName} {session.user.lastName}</p><p className="truncate text-xs text-muted-foreground">{session.user.email}</p></div></div>
+              <div className="p-2"><Link href="/account/settings" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-accent"><Settings className="size-4" />Settings</Link><Link href="/account/security" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-accent"><ShieldCheck className="size-4" />Account security</Link></div>
+              <div className="border-t border-border p-2"><button type="button" disabled={isLoading} onClick={signOut} className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm text-destructive hover:bg-accent disabled:opacity-50"><LogOut className="size-4" />Log out</button></div>
+            </div>}
+          </div>
           </div>
         </div>
-        <PortalLocationSelector />
       </header>
       {logoutError && <p role="alert" className="p-3 text-destructive">Unable to sign out. Try again.</p>}
       {menuOpen && (
