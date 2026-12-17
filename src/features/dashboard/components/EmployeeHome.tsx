@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { EmployeeRevisions } from "./EmployeeRevisions";
-import { PersonalClock } from "./PersonalClock";
+import { EmployeeRevisions } from "@/features/notifications/components/EmployeeRevisions";
+import { PersonalClock } from "@/features/time-clock/components/PersonalClock";
 import { ClipboardList, FileText, ShieldCheck, Wallet, Wrench, Clock, } from "lucide-react";
 import { authApi } from "@/store/api/authApi";
 import { roleLabels } from "@/features/employees/employee.utils";

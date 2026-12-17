@@ -1,6 +1,6 @@
 "use client";
-import { RevisionNotifications } from "@/features/employee-portal/components/EmployeeRevisions";
-import { useEmployeeRevisions } from "@/features/employee-portal/revisions/revisions";
+import { RevisionNotifications } from "@/features/notifications/components/EmployeeRevisions";
+import { useEmployeeRevisions } from "@/features/notifications/hooks/useEmployeeRevisions";
 import { useEffect, useRef, useState } from "react";
 import { Sun, Moon, Bell, CheckCheck, X, Inbox } from "lucide-react";
 export function TopbarActions() {
