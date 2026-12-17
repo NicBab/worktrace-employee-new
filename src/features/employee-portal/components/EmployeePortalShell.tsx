@@ -1,6 +1,8 @@
 "use client";
 import { PortalLocationScope, PortalLocationSelector, PortalLocationContent } from "@/features/locations/PortalLocationScope";
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
+import { TopbarActions } from "@/components/ui/TopbarActions";
 import { usePathname } from "next/navigation";
 import {
   HardHat,
@@ -98,8 +100,8 @@ export function EmployeePortalShell({
   return (
     <PortalLocationScope scope={{ organizationId: member.organizationId, userId: session.user.id }}>
     <div className="min-h-dvh bg-background">
-      <header className="sticky top-0 z-30 border-b border-border bg-sidebar/95 backdrop-blur">
-        <div className="flex min-h-14 w-full flex-wrap items-center gap-3 px-4 py-2 lg:px-6">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="flex min-h-14 w-full flex-wrap items-center gap-2 px-3 lg:pl-0 lg:pr-4">
           <button
             type="button"
             aria-label="Toggle navigation"
@@ -109,20 +111,10 @@ export function EmployeePortalShell({
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <HardHat className="size-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">
-              WorkTrace
-            </p>
-            <p className="truncate text-xs leading-tight text-muted-foreground">
-              Employee Portal · {member.organization.name}
-            </p>
-          </div>
-          <div className="flex min-w-0 items-center gap-2 order-last w-full px-0 py-1 md:order-none md:w-auto">
-          <div ref={workspaceRef} className="relative min-w-0"><button type="button" aria-label="Organization" aria-expanded={workspaceOpen} onClick={() => setWorkspaceOpen(v => !v)} className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-accent"><span className="grid size-8 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Building2 className="size-4" /></span><span className="min-w-0"><span className="block max-w-32 truncate text-sm font-medium">{member.organization.name}</span><span className="block text-xs text-muted-foreground">Organization</span></span><ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" /></button>{workspaceOpen && <div className="absolute left-0 top-full z-50 mt-2 w-60 max-w-[85vw] rounded-xl border border-border bg-popover p-2 text-sm shadow-xl"><div className="flex items-center gap-2 p-2"><span className="flex-1 truncate">{member.organization.name}</span><Check className="size-4 text-primary" /></div></div>}</div><span className="h-8 border-l border-border"/><PortalLocationSelector /></div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex h-14 shrink-0 items-center lg:w-60 lg:border-r lg:border-border lg:pl-3"><Logo /></div>
+          <div className="flex min-w-0 items-center gap-2 order-last w-full px-0 py-1 md:order-none md:w-auto lg:pl-3">
+          <div ref={workspaceRef} className="relative min-w-0 md:border-r md:border-border md:pr-3"><button type="button" aria-label="Organization" aria-expanded={workspaceOpen} onClick={() => setWorkspaceOpen(v => !v)} className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-accent"><span className="grid size-8 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Building2 className="size-5" /></span><span className="min-w-0"><span className="block max-w-[20vw] truncate md:max-w-40 text-sm font-medium">{member.organization.name}</span><span className="block text-xs text-muted-foreground">Organization</span></span><ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" /></button>{workspaceOpen && <div className="absolute left-0 top-full z-50 mt-2 w-64 max-w-[85vw] rounded-xl border border-border bg-popover p-2 text-sm shadow-xl"><p className="px-2 pb-1 pt-1 text-xs font-semibold text-muted-foreground">Your organizations</p><div className="flex items-center gap-2 p-2"><span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-muted/40 text-muted-foreground"><Building2 className="size-5"/></span><span className="flex-1 truncate">{member.organization.name}</span><Check className="size-4 text-primary" /></div></div>}</div><PortalLocationSelector /></div>
+          <div className="ml-auto flex items-center gap-2"><TopbarActions /><div className="mx-1 h-6 w-px bg-border"/>
             <div ref={userMenuRef} className="relative shrink-0">
             <button type="button" aria-label="User menu" aria-expanded={userMenuOpen} onClick={() => setUserMenuOpen(v => !v)} className="flex items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-accent">
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary/10 text-primary text-xs uppercase">{session.user.firstName?.[0]}{session.user.lastName?.[0]}</span>
