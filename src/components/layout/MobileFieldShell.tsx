@@ -1,6 +1,6 @@
 "use client";
-import { PortalLocationSelector } from "@/features/locations/PortalLocationScope";
-import { PortalUserMenu } from "@/features/locations/PortalMenus";
+import { PortalLocationSelector } from "@/features/locations/components/PortalLocationSelector";
+import { PortalUserMenu } from "@/components/layout/PortalUserMenu";
 import type { AuthenticationResult } from "@/features/auth/auth.types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

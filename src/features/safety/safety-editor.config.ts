@@ -1,4 +1,3 @@
-import { Plus, AlertTriangle, CheckCircle } from "lucide-react";
 export const safetyFields = [
   "Job Description",
   "Scope of Work",
@@ -10,26 +9,23 @@ export const safetyFields = [
 export const safetySections = [
   {
     name: "Work Steps",
+    countLabel: "step(s)",
     singular: "Step",
     empty: "No work steps",
-    hint: "Break the job into ordered steps.",
-    icon: Plus,
     fields: ["Description"],
   },
   {
     name: "Hazard Identification",
+    countLabel: "hazard(s)",
     singular: "Hazard",
     empty: "No hazards identified",
-    hint: "Identify hazards before work begins.",
-    icon: AlertTriangle,
     fields: ["Hazard", "Risk", "Controls"],
   },
   {
     name: "Crew Acknowledgments",
+    countLabel: "acknowledgment(s)",
     singular: "",
     empty: "No crew acknowledgments",
-    hint: "Crew members must acknowledge the JSA before supervisor review.",
-    icon: CheckCircle,
     fields: [],
   },
 ];

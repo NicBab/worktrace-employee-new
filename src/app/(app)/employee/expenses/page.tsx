@@ -1,2 +1,5 @@
-import { EmployeeWorkspace } from "@/components/ui/EmployeeWorkspace";
-export default function Page() { return <EmployeeWorkspace title="Expenses & Purchasing" views={[{"label": "My Expenses", "columns": ["Date", "Category", "Job", "Description", "Amount", "Status", "Receipt"], "action": "New expense"}, {"label": "My Purchase Orders", "columns": ["PO #", "Job", "Vendor", "Total", "Status"], "action": "New purchase order"}]} metrics={[]} />; }
+import { EmployeeExpenses } from "@/features/expenses/components/EmployeeExpenses";
+
+export default function Page() {
+  return <EmployeeExpenses />;
+}

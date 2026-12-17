@@ -1,3 +1,4 @@
+import type { Entry } from "@/features/timesheets/employee-timesheet.types";
 import type {
   EmployeeReport,
   JobSource,
@@ -11,32 +12,28 @@ export const previewJobs: JobSource[] = [
     ["00203", "Emergency Lighting Inspection", "Baylor Medical Center"],
     ["00205", "Boiler Feedwater Valve Rebuild", "City of Plano"],
     ["00206", "Rooftop Unit Belt Replacement", "City of Plano"],
-  ].map(
-    ([n, name, customer]): JobSource => ({
-      id: `wo-${n}`,
-      kind: "workOrder",
-      number: `WO-2026-${n}`,
-      name,
-      customer,
-      site: "Public Works Facility",
-    }),
-  ),
+  ].map(([n, name, customer]): JobSource => ({
+    id: `wo-${n}`,
+    kind: "workOrder",
+    number: `WO-2026-${n}`,
+    name,
+    customer,
+    site: "Public Works Facility",
+  })),
   ...[
     ["011", "Central Plant Piping Replacement", "City of Plano"],
     ["012", "Highland Park HVAC Modernization", "Highland Park ISD"],
     ["013", "Substation Battery Replacement", "Vistra Energy"],
     ["003", "Chiller Retrofit — Phase 2", "Baylor Medical Center"],
     ["007", "Substation SCADA Upgrade", "Vistra Energy"],
-  ].map(
-    ([n, name, customer]): JobSource => ({
-      id: `prj-${n}`,
-      kind: "project",
-      number: `PRJ-2026-${n}`,
-      name,
-      customer,
-      projectNumber: `PRJ-2026-${n}`,
-    }),
-  ),
+  ].map(([n, name, customer]): JobSource => ({
+    id: `prj-${n}`,
+    kind: "project",
+    number: `PRJ-2026-${n}`,
+    name,
+    customer,
+    projectNumber: `PRJ-2026-${n}`,
+  })),
 ];
 export const previewRecords: EmployeeReport[] = [
   ...["Draft", "Crew Complete", "Awaiting Supervisor Review", "Approved"].map(
@@ -69,3 +66,13 @@ export const previewRecords: EmployeeReport[] = [
       "Tuesday shows 12 regular hours but the DLR for that day records 10. Please correct and resubmit.",
   },
 ];
+
+export function previewTimesheetEntries(): Entry[] {
+  return [8, 12, 8].map((h, i) => ({
+    date: `2026-${i === 0 ? "11-30" : i === 1 ? "12-01" : "12-02"}`,
+    job: "WO-2026-000131",
+    customer: "Vistra Energy",
+    notes: "",
+    hours: [h, i === 2 ? 1 : 0, 0, 0, 0, 0, 0],
+  }));
+}

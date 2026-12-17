@@ -1,69 +1,35 @@
 "use client";
+
 import { useState } from "react";
-import {
-  ArrowLeft,
-  FileText,
-  ShieldCheck,
-  Plus,
-  Download,
-  Trash2,
-} from "lucide-react";
-import {
-  Panel,
-  Metric,
-  Field,
-  field,
-  outline,
-} from "@/features/reports/components/ReportEditorUI";
+import { ArrowLeft, Plus, Download, Trash2 } from "lucide-react";
+import { Panel, Field, field, outline } from "@/components/ui/ReportEditorUI";
 import type {
-  EmployeeReport,
-  ReportKind,
-} from "@/features/reports/report.types";
-import {
-  laborFields,
-  weather,
-  laborSections,
-} from "@/features/daily-labor-reports/editor.config";
-import { safetyFields, safetySections } from "@/features/safety/editor.config";
-export function EmployeeFieldReportEditor({
-  kind,
+  FieldReportEditorProps,
+  FieldReportDefinition,
+  ReportRows,
+} from "@/features/reports/field-report.types";
+
+export function FieldReportForm({
+  definition,
   report,
   onBack,
   onDelete,
-}: {
-  kind: ReportKind;
-  report?: EmployeeReport;
-  onBack: () => void;
-  onDelete?: (id: string) => Promise<void>;
-}) {
-  const safety = kind === "safety";
-  const Icon = safety ? ShieldCheck : FileText;
+}: FieldReportEditorProps & { definition: FieldReportDefinition }) {
+  const { icon: Icon, Summary } = definition;
   const [values, setValues] = useState<Record<string, string>>(
-    safety
-      ? {
-          "Job Description": report?.jobName ?? "",
-          "Scope of Work": report?.jobName ?? "",
-        }
-      : {},
+    () => definition.initialValues?.(report) ?? {},
   );
   const [editing, setEditing] = useState<string | null>(null);
-  const [rows, setRows] = useState<Record<string, Record<string, string>[]>>(
-    {},
-  );
+  const [rows, setRows] = useState<ReportRows>({});
   const [job, setJob] = useState(report?.job || "");
   const locked =
     !!report &&
     !["Draft", "Returned for Correction", "Rejected"].includes(report.status);
-  function fields(names: string[], cols: string) {
+  function fields(names: readonly string[], cols: string, wideCount = 0) {
     return (
       <div className={`grid gap-5 p-4 ${cols}`}>
         {names.map((name, i) => (
-          <div
-            key={name}
-            className={
-              !safety && names === laborFields && i < 2 ? "sm:col-span-2" : ""
-            }
-          >
+          <div key={name} className={i < wideCount ? "sm:col-span-2" : ""}>
             <div className="text-xs text-muted-foreground">{name}</div>
             {editing === name ? (
               <div className="mt-1 space-y-1">
@@ -115,8 +81,7 @@ export function EmployeeFieldReportEditor({
           </button>
           <h2 className="mt-2 flex items-center gap-2 text-lg font-semibold">
             <Icon className="size-5 text-primary" />
-            {!safety && report?.number ? `${report.number} — ` : ""}
-            {safety ? report?.jobName || "Safety Report" : "Daily Labor Report"}
+            {definition.title(report)}
           </h2>
           <p className="text-sm text-muted-foreground">
             {[job, report?.customer, report?.site, report?.workDate]
@@ -161,47 +126,26 @@ export function EmployeeFieldReportEditor({
           />
         </Field>
       )}
-      {!safety && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Metric
-            label="Total Labor Hours"
-            value={(rows["Labor Entries"] || []).reduce(
-              (s, r) =>
-                s +
-                (Number(r["Regular hours"]) || 0) +
-                (Number(r["Overtime hours"]) || 0),
-              0,
-            )}
-          />
-          <Metric
-            label="Headcount"
-            value={
-              new Set(
-                (rows["Labor Entries"] || [])
-                  .map((r) => r.Worker)
-                  .filter(Boolean),
-              ).size
-            }
-          />
-          <Metric label="Materials" value={rows.Materials?.length || 0} />
-          <Metric label="Equipment" value={rows.Equipment?.length || 0} />
-        </div>
-      )}
-      {!safety && (
+      {Summary && <Summary rows={rows} />}
+      {definition.description && (
         <Panel title="Description">
           {fields(["Report Description"], "grid-cols-1")}
         </Panel>
       )}
-      <Panel title={safety ? "Job Information" : "Work Performed"}>
-        {fields(safety ? safetyFields : laborFields, "sm:grid-cols-2")}
+      <Panel title={definition.primaryTitle}>
+        {fields(
+          definition.primaryFields,
+          "sm:grid-cols-2",
+          definition.widePrimaryFields,
+        )}
       </Panel>
-      {(safety ? safetySections : laborSections).map((s) => {
+      {definition.sections.map((s) => {
         const entries = rows[s.name] || [];
         return (
           <Panel
             key={s.name}
             title={s.name}
-            subtitle={`${entries.length} ${s.name === "Labor Entries" ? "entry(s)" : s.name === "Work Steps" ? "step(s)" : s.name === "Hazard Identification" ? "hazard(s)" : s.name === "Crew Acknowledgments" ? "acknowledgment(s)" : "item(s)"}`}
+            subtitle={entries.length + " " + s.countLabel}
           >
             {entries.length ? (
               entries.map((r, i) => (
@@ -261,9 +205,9 @@ export function EmployeeFieldReportEditor({
           </Panel>
         );
       })}
-      {!safety && (
+      {definition.weatherFields && (
         <Panel title="Weather & Site Conditions">
-          {fields(weather, "sm:grid-cols-3")}
+          {fields(definition.weatherFields, "sm:grid-cols-3")}
           <p className="px-4 pb-3 text-xs text-muted-foreground">
             Source: manual
           </p>

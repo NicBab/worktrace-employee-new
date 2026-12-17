@@ -1,2 +1,5 @@
-import { EmployeeWorkspace } from "@/components/ui/EmployeeWorkspace";
-export default function Page() { return <EmployeeWorkspace title="Tools & Equipment" views={[{"label": "Checked out to me", "columns": ["Tool", "Checked out", "Job", "Status"]}, {"label": "Available tools", "columns": ["Tool", "Category", "Status"]}, {"label": "Return history", "columns": ["Tool", "Returned", "Condition"]}]} metrics={[]} />; }
+import { EmployeeTools } from "@/features/tool-checkout/components/EmployeeTools";
+
+export default function Page() {
+  return <EmployeeTools />;
+}

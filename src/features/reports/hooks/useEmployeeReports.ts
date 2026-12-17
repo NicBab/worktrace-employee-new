@@ -1,10 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
-import {
-  previewJobs,
-  previewRecords,
-} from "@/features/reports/preview/preview.data";
-import { previewEnabled } from "@/features/reports/preview/preview.config";
+import { previewJobs, previewRecords } from "@/fixtures/report-preview";
+import { previewEnabled } from "@/config/report-preview";
 import { dateKey } from "@/lib/date";
 import type {
   EmployeeReport,

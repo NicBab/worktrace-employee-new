@@ -3,7 +3,8 @@ import { CreateFieldReportDialog } from "@/features/reports/components/CreateFie
 import { useState } from "react";
 import { Clock, FileText, ShieldCheck, Plus } from "lucide-react";
 import { EmployeeTimesheetEditor } from "@/features/timesheets/components/EmployeeTimesheetEditor";
-import { EmployeeFieldReportEditor } from "@/features/reports/components/EmployeeFieldReportEditor";
+import { EmployeeDailyLaborReportEditor } from "@/features/daily-labor-reports/components/EmployeeDailyLaborReportEditor";
+import { EmployeeSafetyReportEditor } from "@/features/safety/components/EmployeeSafetyReportEditor";
 import { Button } from "@/components/ui/Button";
 import { EmployeeReportTable } from "@/features/reports/components/EmployeeReportTable";
 import { useEmployeeReports } from "@/features/reports/hooks/useEmployeeReports";
@@ -43,11 +44,14 @@ export function EmployeeReports() {
   function open(id: string) {
     setPending(id);
   }
-  if (pending && kind !== "timesheets")
+  if (pending && kind !== "timesheets") {
+    const Editor =
+      kind === "dlr"
+        ? EmployeeDailyLaborReportEditor
+        : EmployeeSafetyReportEditor;
     return (
-      <EmployeeFieldReportEditor
+      <Editor
         key={pending}
-        kind={kind}
         report={allRecords.find((r) => r.id === pending)}
         onBack={() => setPending(null)}
         onDelete={
@@ -60,6 +64,7 @@ export function EmployeeReports() {
         }
       />
     );
+  }
   return (
     <section className="space-y-4">
       <header className="flex flex-wrap items-start justify-between gap-3">

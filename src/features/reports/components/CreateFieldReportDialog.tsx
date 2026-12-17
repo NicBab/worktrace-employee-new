@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import type { JobSource } from "@/features/reports/report.types";
-import { outline } from "@/features/reports/components/ReportEditorUI";
+import { outline } from "@/components/ui/ReportEditorUI";
 export function CreateFieldReportDialog({
   kind,
   jobs,

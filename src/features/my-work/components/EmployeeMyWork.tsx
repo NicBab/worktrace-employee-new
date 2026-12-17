@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { OtherWorkDialog } from "@/features/my-work/components/OtherWorkDialog";
-import { usePortalLocation } from "@/features/locations/PortalLocationScope";
+import { usePortalLocation } from "@/providers/PortalLocationProvider";
 const tabs = [
   {
     label: "My Jobs",

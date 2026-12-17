@@ -7,17 +7,13 @@ import {
   Field,
   Metric,
   Panel,
-} from "@/features/reports/components/ReportEditorUI";
-import {
-  hourFields,
-  weekStart,
-  weekEnd,
-  totals,
-  paid,
-} from "@/features/timesheets/timesheet.utils";
-import type { Entry } from "@/features/timesheets/timesheet.types";
+} from "@/components/ui/ReportEditorUI";
+import { hourFields, totals, paid } from "@/lib/timesheet-hours";
+import { weekStart, weekEnd } from "@/lib/date";
+import type { Entry } from "@/features/timesheets/employee-timesheet.types";
 import type { EmployeeReport } from "@/features/reports/report.types";
-import { previewEnabled } from "@/features/reports/preview/preview.config";
+import { previewEnabled } from "@/config/report-preview";
+import { previewTimesheetEntries } from "@/fixtures/report-preview";
 const blank = (date: string): Entry => ({
   date,
   job: "",
@@ -38,13 +34,7 @@ export function EmployeeTimesheetEditor({
   const [end, setEnd] = useState(weekEnd(start));
   const [entries, setEntries] = useState<Entry[]>(() =>
     previewEnabled && report?.id === "preview-ts-4"
-      ? [8, 12, 8].map((h, i) => ({
-          date: `2026-${i === 0 ? "11-30" : i === 1 ? "12-01" : "12-02"}`,
-          job: "WO-2026-000131",
-          customer: "Vistra Energy",
-          notes: "",
-          hours: [h, i === 2 ? 1 : 0, 0, 0, 0, 0, 0],
-        }))
+      ? previewTimesheetEntries()
       : [blank(start)],
   );
   const [notes, setNotes] = useState("");
