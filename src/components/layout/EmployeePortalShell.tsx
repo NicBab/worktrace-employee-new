@@ -129,7 +129,6 @@ export function EmployeePortalShell({
     <PortalLocationScope
       scope={{ organizationId: member.organizationId, userId: session.user.id }}
     >
-<<<<<<< HEAD
       <WorkspaceFrame
         sidebar={
           <PortalSidebar label="Employee portal">
@@ -139,31 +138,6 @@ export function EmployeePortalShell({
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 className={`group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium ${pathname === href ? "bg-primary/10 text-primary" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}
-=======
-      <div className="min-h-dvh bg-background lg:flex lg:h-dvh lg:flex-col lg:overflow-hidden">
-        <header className="sticky top-0 z-30 border-b border-border bg-background lg:shrink-0">
-          <div className="flex min-h-14 w-full flex-wrap items-center gap-2 px-3 lg:pl-0 lg:pr-4">
-            <button
-              type="button"
-              aria-label="Toggle navigation"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-accent lg:hidden"
-            >
-              {menuOpen ? (
-                <X className="size-4" />
-              ) : (
-                <Menu className="size-4" />
-              )}
-            </button>
-            <div className="flex h-14 shrink-0 items-center lg:w-60 lg:border-r lg:border-sidebar-border lg:bg-sidebar lg:pl-3">
-              <Logo />
-            </div>
-            <div className="flex min-w-0 items-center gap-2 order-last w-full px-0 py-1 md:order-none md:w-auto lg:pl-3">
-              <div
-                ref={workspaceRef}
-                className="relative min-w-0 md:border-r md:border-border md:pr-3"
->>>>>>> 67e75829043c1c6498a826e11d82f354c6c25fff
               >
                 <Icon className="size-4 shrink-0" />
                 <span className="flex-1 truncate">{label}</span>
@@ -335,41 +309,12 @@ export function EmployeePortalShell({
                     onClick={() => setMenuOpen(false)}
                     className="cursor-pointer rounded-md p-2 hover:bg-accent"
                   >
-<<<<<<< HEAD
                     <X className="size-4" />
                   </button>
                 </div>
                 <nav
                   aria-label="Employee portal mobile navigation"
                   className="flex flex-col gap-1"
-=======
-                    <Icon className="size-4 shrink-0" />
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-            </aside>
-            <button
-              type="button"
-              aria-label="Close navigation"
-              onClick={() => setMenuOpen(false)}
-              className="flex-1 bg-black/50"
-            />
-          </div>
-        )}
-        <div className="grid w-full gap-5 px-4 py-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-0 lg:p-0">
-          <nav
-            aria-label="Employee portal"
-            className="hidden lg:block lg:min-h-0 lg:overflow-y-auto lg:border-r lg:border-sidebar-border lg:bg-sidebar lg:px-2 lg:py-3"
-          >
-            <div className="flex gap-1 overflow-x-auto lg:flex-col">
-              {navigation.map(({ label, href, icon: Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm ${pathname === href ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"}`}
->>>>>>> 67e75829043c1c6498a826e11d82f354c6c25fff
                 >
                   {navigation.map(({ label, href, icon: Icon }) => (
                     <Link
@@ -392,7 +337,6 @@ export function EmployeePortalShell({
                 className="flex-1 bg-black/50"
               />
             </div>
-<<<<<<< HEAD
           )
         }
         notice={
@@ -406,14 +350,6 @@ export function EmployeePortalShell({
       >
         <PortalLocationContent>{children}</PortalLocationContent>
       </WorkspaceFrame>
-=======
-          </nav>
-          <main className="min-w-0 wt-animate-in lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:py-6">
-            <PortalLocationContent>{children}</PortalLocationContent>
-          </main>
-        </div>
-      </div>
->>>>>>> 67e75829043c1c6498a826e11d82f354c6c25fff
     </PortalLocationScope>
   );
 }
