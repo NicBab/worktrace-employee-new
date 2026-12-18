@@ -127,8 +127,8 @@ export function EmployeePortalShell({
     <PortalLocationScope
       scope={{ organizationId: member.organizationId, userId: session.user.id }}
     >
-      <div className="min-h-dvh bg-background">
-        <header className="sticky top-0 z-30 border-b border-border bg-background">
+      <div className="min-h-dvh bg-background lg:flex lg:h-dvh lg:flex-col lg:overflow-hidden">
+        <header className="sticky top-0 z-30 border-b border-border bg-background lg:shrink-0">
           <div className="flex min-h-14 w-full flex-wrap items-center gap-2 px-3 lg:pl-0 lg:pr-4">
             <button
               type="button"
@@ -143,7 +143,7 @@ export function EmployeePortalShell({
                 <Menu className="size-4" />
               )}
             </button>
-            <div className="flex h-14 shrink-0 items-center lg:w-60 lg:border-r lg:border-border lg:pl-3">
+            <div className="flex h-14 shrink-0 items-center lg:w-60 lg:border-r lg:border-sidebar-border lg:bg-sidebar lg:pl-3">
               <Logo />
             </div>
             <div className="flex min-w-0 items-center gap-2 order-last w-full px-0 py-1 md:order-none md:w-auto lg:pl-3">
@@ -323,10 +323,10 @@ export function EmployeePortalShell({
             />
           </div>
         )}
-        <div className="grid w-full gap-5 px-4 py-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-6">
+        <div className="grid w-full gap-5 px-4 py-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-0 lg:p-0">
           <nav
             aria-label="Employee portal"
-            className="hidden lg:sticky lg:top-[4.75rem] lg:block lg:self-start"
+            className="hidden lg:block lg:min-h-0 lg:overflow-y-auto lg:border-r lg:border-sidebar-border lg:bg-sidebar lg:px-2 lg:py-3"
           >
             <div className="flex gap-1 overflow-x-auto lg:flex-col">
               {navigation.map(({ label, href, icon: Icon }) => (
@@ -342,7 +342,7 @@ export function EmployeePortalShell({
               ))}
             </div>
           </nav>
-          <main className="min-w-0 wt-animate-in">
+          <main className="min-w-0 wt-animate-in lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:py-6">
             <PortalLocationContent>{children}</PortalLocationContent>
           </main>
         </div>
