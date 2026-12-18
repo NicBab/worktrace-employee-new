@@ -8,6 +8,7 @@ import { TopbarActions } from "@/components/layout/TopbarActions";
 import { usePathname } from "next/navigation";
 import {
   HardHat,
+  UserRound,
   Home,
   ClipboardList,
   FileText,
@@ -29,7 +30,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLogoutMutation } from "@/store/api/authApi";
 import { useAppDispatch } from "@/store/hooks";
 import { baseApi } from "@/store/api/baseApi";
+import { clearWorkspace } from "@/store/slices/workspaceSlice";
 import type { AuthenticationResult } from "@/features/auth/auth.types";
+import { useEmployeeWorkspace } from "@/features/auth/hooks/useEmployeeWorkspace";
 const navigation = [
   { label: "Home", href: "/employee", icon: Home },
   { label: "My Work", href: "/employee/work", icon: ClipboardList },
@@ -38,6 +41,7 @@ const navigation = [
   { label: "Expenses", href: "/employee/expenses", icon: Wallet },
   { label: "Tools", href: "/employee/tools", icon: Wrench },
   { label: "Time & Pay", href: "/employee/pay", icon: Clock },
+  { label: "Profile", href: "/employee/profile", icon: UserRound },
   { label: "Field Workspace", href: "/mobile", icon: HardHat },
 ];
 export function EmployeePortalShell({
@@ -96,7 +100,8 @@ export function EmployeePortalShell({
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [menuOpen]);
-  const member = session.memberships[0];
+  const { member, memberships, selectOrganization } =
+    useEmployeeWorkspace(session);
   const [logout, { isLoading }] = useLogoutMutation();
   const dispatch = useAppDispatch();
   const [logoutError, setLogoutError] = useState(false);
@@ -104,6 +109,7 @@ export function EmployeePortalShell({
     setLogoutError(false);
     try {
       await logout().unwrap();
+      dispatch(clearWorkspace());
       dispatch(baseApi.util.resetApiState());
       window.location.replace("/login");
     } catch {
@@ -170,15 +176,27 @@ export function EmployeePortalShell({
                     <p className="px-2 pb-1 pt-1 text-xs font-semibold text-muted-foreground">
                       Your organizations
                     </p>
-                    <div className="flex items-center gap-2 p-2">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-muted/40 text-muted-foreground">
-                        <Building2 className="size-5" />
-                      </span>
-                      <span className="flex-1 truncate">
-                        {member.organization.name}
-                      </span>
-                      <Check className="size-4 text-primary" />
-                    </div>
+                    {memberships.map((option) => (
+                      <button
+                        type="button"
+                        key={option.id}
+                        onClick={() => {
+                          selectOrganization(option.organizationId);
+                          setWorkspaceOpen(false);
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg p-2 text-left hover:bg-accent"
+                      >
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-muted/40 text-muted-foreground">
+                          <Building2 className="size-5" />
+                        </span>
+                        <span className="min-w-0 flex-1 truncate">
+                          {option.organization.name}
+                        </span>
+                        {member.organizationId === option.organizationId && (
+                          <Check className="size-4 text-primary" />
+                        )}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
